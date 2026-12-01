@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <title>Су лалагүлі — 3D зерттеу</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="#">
+                <span class="brand-icon">🌿</span>
+                <span>
+                    <strong>QAZAQ 3D</strong>
+                    <small>Өсімдіктер әлемі</small>
+                </span>
+            </a>
+
+            <div class="sidebar-section">
+                <span class="sidebar-heading">НЕГІЗГІ БӨЛІМ</span>
+
+                <a class="nav-item active" href="#model">
+                    <span class="nav-icon">◈</span>
+                    3D модель
+                </a>
+
+                <a class="nav-item" href="#description">
+                    <span class="nav-icon">▤</span>
+                    Өсімдік туралы
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon">💡</span>
+                    <strong>Зерттеп көр!</strong>
+                    <p>3D модельді айналдырып, өсімдіктің бөліктерін жақыннан қара.</p>
+                </div>
+                <span class="sidebar-footer">QAZAQ 3D · 2026</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="topbar-subtitle">БИОЛОГИЯ · ИНТЕРАКТИВТІ САБАҚ</span>
+                    <h1>Су лалагүлі</h1>
+                </div>
+                <div class="topbar-tag">
+                    <span class="status-dot"></span>
+                    3D зерттеу
+                </div>
+            </header>
+
+            <section class="intro">
+                <div>
+                    <span class="eyebrow">СУ ӨСІМДІКТЕРІ</span>
+                    <h2>Су лалагүлінің құрылысын зертте</h2>
+                    <p>Өсімдіктің құрылысын үш өлшемді кеңістікте зерттеп, оның әрбір бөлігін жеке қарастыр.</p>
+                </div>
+                <div class="intro-flower">✿</div>
+            </section>
+
+            <section class="model-section" id="model">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ИНТЕРАКТИВТІ МОДЕЛЬ</span>
+                        <h2>3D көрініс</h2>
+                    </div>
+                    <span class="model-status">
+                        <span class="status-dot"></span>
+                        Модель дайын
+                    </span>
+                </div>
+
+                <div class="model-layout">
+                    <aside class="parts-panel">
+                        <div class="parts-panel-heading">
+                            <h3>Өсімдік бөліктері</h3>
+                            <p>Қарау үшін бөлімді таңда</p>
+                        </div>
+
+                        <div class="parts-list">
+                            <button class="part-button active" data-part="all">
+                                <span class="part-icon">🌿</span>
+                                <span class="part-info">
+                                    <strong>Толық өсімдік</strong>
+                                    <small>Жалпы көрінісі</small>
+                                </span>
+                                <span class="part-arrow">›</span>
+                            </button>
+
+                            <button class="part-button" data-part="flower">
+                                <span class="part-icon">🌸</span>
+                                <span class="part-info">
+                                    <strong>Гүл</strong>
+                                    <small>Гүл бөлігі</small>
+                                </span>
+                                <span class="part-arrow">›</span>
+                            </button>
+
+                            <button class="part-button" data-part="leaf">
+                                <span class="part-icon">🍃</span>
+                                <span class="part-info">
+                                    <strong>Жапырақ</strong>
+                                    <small>Жапырақ бөлігі</small>
+                                </span>
+                                <span class="part-arrow">›</span>
+                            </button>
+
+                            <button class="part-button" data-part="stem">
+                                <span class="part-icon">🌱</span>
+                                <span class="part-info">
+                                    <strong>Сабақ</strong>
+                                    <small>Сабақ пен тамыр</small>
+                                </span>
+                                <span class="part-arrow">›</span>
+                            </button>
+
+                            <button class="part-button" data-part="bud">
+                                <span class="part-icon">🌿</span>
+                                <span class="part-info">
+                                    <strong>Бүршік</strong>
+                                    <small>Гүл бүршігі</small>
+                                </span>
+                                <span class="part-arrow">›</span>
+                            </button>
+                        </div>
+
+                        <div class="parts-hint">
+                            <span>ⓘ</span>
+                            <p>Модельді тышқанмен айналдыруға және дөңгелекпен жақындатуға болады.</p>
+                        </div>
+                    </aside>
+
+                    <div class="viewer-card">
+                        <div class="viewer-topbar">
+                            <div>
+                                <span class="viewer-label">ҚАЗІРГІ КӨРІНІС</span>
+                                <strong id="modelLabel">Су лалагүлі — толық көрінісі</strong>
+                            </div>
+                            <button class="reset-button" id="resetView" type="button">
+                                <span>↻</span>
+                                Қалпына келтіру
+                            </button>
+                        </div>
+
+                        <div id="canvas-container">
+                            <div class="loading-message" id="loadingMessage">
+                                3D модель жүктелуде...
+                            </div>
+                        </div>
+
+                        <div class="viewer-footer">
+                            <span><span class="control-icon">↔</span> Айналдыру</span>
+                            <span><span class="control-icon">⌕</span> Жақындату</span>
+                            <span><span class="control-icon">🖱</span> Басқару</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="description-section" id="description">
+                <div class="section-heading description-title">
+                    <div>
+                        <span class="eyebrow">ҚЫЗЫҚТЫ АҚПАРАТ</span>
+                        <h2>Су лалагүлі туралы</h2>
+                    </div>
+                    <span class="description-badge">Биология</span>
+                </div>
+
+                <article class="plant-description">
+                    <p>
+                        Су лалагүлі — суда өсетін әдемі өсімдік. Ол көлдерде,
+                        тоғандарда және <strong>Су қоймасы</strong> сияқты су
+                        айдындарында кездеседі. Оның жапырақтары су бетінде
+                        <strong>Қалқып тұрады</strong>, ал тамырлары су түбіндегі
+                        топыраққа бекінеді.
+                    </p>
+
+                    <p>
+                        Бұл өсімдік <strong>қоңыржай</strong> климатты ұнатады.
+                        Қолайлы жағдайда 10–15 градус температурада да тіршілік
+                        ете алады. Су лалагүлінің <strong>бүршігі</strong>
+                        біртіндеп өсіп, әдемі гүлге айналады.
+                    </p>
+
+                    <p>
+                        Өсімдікте жануарлардағыдай <strong>Жүйке жүйесі</strong>
+                        болмайды. Оның орнына су мен қоректік заттарды
+                        тасымалдайтын өткізгіш ұлпалары бар. Олар өсімдіктің
+                        дұрыс өсуіне көмектеседі.
+                    </p>
+
+                    <p>
+                        Су лалагүлі су экожүйесі үшін маңызды, өйткені ол су
+                        жануарларына көлеңке мен паналайтын орын береді.
+                        Сондықтан оны қорғау қажет.
+                    </p>
+                </article>
+            </section>
+
+            <footer class="page-footer">
+                <span>QAZAQ 3D</span>
+                <span>Өсімдіктер әлемін бірге зерттейік!</span>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
